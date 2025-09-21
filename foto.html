@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Recuerdo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+        :root {
+            --color-fondo: #fcf8e3;
+            --color-primario: #FFC107;
+            --color-secundario: #FF8F00;
+            --color-texto: #4a382d;
+            --sombra-suave: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', serif;
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .photo-container {
+            background-color: white;
+            padding: 50px 70px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px var(--sombra-suave);
+            width: 90%;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeInAnimation 1.5s ease-out forwards;
+        }
+
+        h2 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        button {
+            background-color: var(--color-primario);
+            color: white;
+            font-family: inherit;
+            font-weight: bold;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 10px var(--sombra-suave);
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            background-color: var(--color-secundario);
+            box-shadow: 0 8px 15px var(--sombra-suave);
+        }
+
+        .image-box {
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            display: block;
+        }
+
+        @keyframes fadeInAnimation {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="photo-page">
+    <div class="photo-container">
+        <h2>Un momento para atesorar</h2>
+        <div class="image-box">
+            <img src="flor.jpg" alt="Foto especial">
+        </div>
+        <h1>ya se que no es una flor amarilla pero no te quejes</h1>
+        <a href="final.html"><button>Abrir el mensaje final</button></a>
+        <br><br>
+        <a href="flores.html"><button>Volver</button></a>
+    </div>
+
+    <audio id="background-music" loop autoplay>
+        <source src="Floricienta  Flores Amarillas [Letra].mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-toggle" onclick="toggleMusic()">🔊</button>
+
+    <script>
+        function toggleMusic() {
+            const music = document.getElementById('background-music');
+            if (music.paused) {
+                music.play();
+                document.querySelector('.music-toggle').textContent = '🔊';
+            } else {
+                music.pause();
+                document.querySelector('.music-toggle').textContent = '🔇';
+            }
+        }
+    </script>
+</body>
+</html>

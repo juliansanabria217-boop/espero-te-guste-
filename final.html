@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaje Final</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+        :root {
+            --color-fondo: #fcf8e3;
+            --color-primario: #FFC107;
+            --color-secundario: #FF8F00;
+            --color-texto: #4a382d;
+            --sombra-suave: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', serif;
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            background-color: var(--color-primario);
+            color: white;
+            font-family: inherit;
+            font-weight: bold;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 10px var(--sombra-suave);
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            background-color: var(--color-secundario);
+            box-shadow: 0 8px 15px var(--sombra-suave);
+        }
+
+        .final-message {
+            position: relative;
+            z-index: 10;
+            color: var(--color-texto);
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeInAnimation 1.5s ease-out 0.5s forwards;
+        }
+
+        .final-message h2 {
+            animation: fadeInAnimation 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInAnimation {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="final-page">
+    <div class="final-message">
+        <h2>Un último mensaje para ti...</h2>
+        <button id="reveal-button" onclick="revealMessage()">Presiona aquí</button>
+        <p id="hidden-message" class="hidden">Que te llevo en mi corazón y que eres una persona increíble. ¡Gracias por estar en mi vida!</p>
+        <a href="foto.html"><button>Volver a la foto</button></a>
+    </div>
+
+    <audio id="background-music" loop autoplay>
+        <source src="Floricienta  Flores Amarillas [Letra].mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-toggle" onclick="toggleMusic()">🔊</button>
+
+    <script>
+        function revealMessage() {
+            const hiddenMessage = document.getElementById('hidden-message');
+            const button = document.getElementById('reveal-button');
+            hiddenMessage.classList.remove('hidden');
+            button.style.display = 'none';
+        }
+        function toggleMusic() {
+            const music = document.getElementById('background-music');
+            if (music.paused) {
+                music.play();
+                document.querySelector('.music-toggle').textContent = '🔊';
+            } else {
+                music.pause();
+                document.querySelector('.music-toggle').textContent = '🔇';
+            }
+        }
+    </script>
+</body>
+</html>
